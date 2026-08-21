@@ -1,0 +1,1252 @@
+<style type="text/css">
+    .pudding {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .toggle-button-cover {
+        display: table-cell;
+        position: relative;
+        width: 125px;
+        box-sizing: border-box;
+    }
+
+    .button-cover {
+        height: 30px;
+        margin: 2px;
+        background-color: #fff;
+        box-shadow: 0 10px 20px -8px #c5d6d6;
+        border-radius: 4px;
+    }
+
+    .button-cover:before {
+        counter-increment: button-counter;
+        content: counter(button-counter);
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        color: #d7e3e3;
+        font-size: 12px;
+        line-height: 1;
+        padding: 5px;
+    }
+
+    .button-cover,
+    .knobs,
+    .layer {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+    }
+
+    .button {
+        position: relative;
+        top: 50%;
+        width: 120px;
+        height: 36px;
+        margin: -20px auto 0 auto;
+        overflow: hidden;
+    }
+
+    .button.r,
+    .button.r .layer {
+        border-radius: 100px;
+    }
+
+    .button.b2 {
+        border-radius: 2px;
+    }
+
+    .checkbox {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 3;
+    }
+
+    .knobs {
+        z-index: 2;
+    }
+
+    .layer {
+        width: 100%;
+        background-color: #ebf7fc;
+        transition: 0.3s ease all;
+        z-index: 1;
+    }
+
+    /* Button 10 */
+    #button-10 .knobs:before,
+    #button-10 .knobs:after,
+    #button-10 .knobs span {
+        position: absolute;
+        width: 54px;
+        height: 50px;
+        font-size: 10px;
+        font-weight: bold;
+        text-align: center;
+        line-height: 1;
+        padding: 9px 0px 9px 0px;
+        border-radius: 2px;
+        transition: 0.3s ease all;
+    }
+
+    #button-10 .knobs:before {
+        content: '';
+        left: 0px;
+        background-color: #03A9F4;
+    }
+
+    #button-10 .knobs:after {
+        content: 'Stok Daerah';
+        right: 1px;
+        color: #4e4e4e;
+    }
+
+    #button-10 .knobs span {
+        display: inline-block;
+        left: 0px;
+        color: #fff;
+        z-index: 1;
+    }
+
+    #button-10 .checkbox:checked+.knobs span {
+        color: #4e4e4e;
+    }
+
+    #button-10 .checkbox:checked+.knobs:before {
+        left: 65px;
+        background-color: #F44336;
+    }
+
+    #button-10 .checkbox:checked+.knobs:after {
+        color: #fff;
+    }
+
+    #button-10 .checkbox:checked~.layer {
+        background-color: #fcebeb;
+    }
+
+
+    /* STEP WIZARD */
+    .stepwizard-step p {
+        margin-top: 10px;
+    }
+
+    .stepwizard-row {
+        display: table-row;
+    }
+
+    .stepwizard {
+        display: table;
+        width: 100%;
+        position: relative;
+    }
+
+    .stepwizard-step button[disabled] {
+        opacity: 1 !important;
+        filter: alpha(opacity=100) !important;
+    }
+
+    .stepwizard-row:before {
+        top: 14px;
+        bottom: 0;
+        position: absolute;
+        content: " ";
+        width: 100%;
+        height: 1px;
+        background-color: #ccc;
+        z-order: 0;
+
+    }
+
+    .stepwizard-step {
+        display: table-cell;
+        text-align: center;
+        position: relative;
+    }
+
+    .btn-circle {
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        padding: 6px 0;
+        font-size: 12px;
+        line-height: 1.428571429;
+        border-radius: 15px;
+    }
+</style>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <i class="fa fa-plus mr-2"></i> <?= $title; ?> <a href="#" onclick="show('<?= $folder; ?>/cform/index/<?= $dfrom . "/" . $dto; ?>','#main'); return false;" class="btn btn-info btn-sm pull-right"><i class="fa fa-list mr-2"></i></i> <?= $title_list; ?></a>
+            </div>
+            <div class="panel-body table-responsive">
+                <div class="stepwizard">
+                    <div class="stepwizard-row setup-panel">
+                        <div class="stepwizard-step">
+                            <a href="#step-1" type="button" class="btn panel-info btn-circle">1</a>
+                            <p>Step 1</p>
+                        </div>
+                        <div class="stepwizard-step">
+                            <a href="#step-2" type="button" class="btn btn-default btn-circle disabled">2</a>
+                            <p>Step 2</p>
+                        </div>
+                    </div>
+                </div>
+                <form role="form">
+                    <div class="row setup-content" id="step-1">
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <div class="col-sm-2">
+                                    <label>Kode Customer</label>
+                                    <input type="text" name="icustomer" id="icustomer" class="form-control" autocomplete="off" required="" maxlength="20" onkeyup="gede(this);clearcode(this)" value="" placeholder="Kode Customer">
+                                    <span id="cek" hidden="true">
+                                        <font size="3" face="Courier New" color="red">Kode Sudah Ada!</font>
+                                    </span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Nama Customer</label>
+                                    <input type="text" name="ecustomername" class="form-control" required="" value="" onkeyup="gede(this);" placeholder="Nama Customer">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>Alamat</label>
+                                    <textarea type="text" onkeyup="cekliss();" name="ecustomeraddress" id="ecustomeraddress" class="form-control" placeholder="Alamat Customer"></textarea>
+                                </div>
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-6">
+                                    <label>Alamat Kirim <input type="checkbox" class="mt-2 ml-2" onclick="cekliss();" name="sama_dengan1"> (Ceklis apabila sama dengan alamat utama)</label>
+                                    <textarea type="text" onkeyup="cekliss();" name="e_shipping_address" id="e_shipping_address" class="form-control" placeholder="Alamat Kirim"></textarea>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>Alamat Penagihan <input type="checkbox" class="mt-2 ml-2" onclick="cekliss();" name="sama_dengan2"> (Ceklis apabila sama dengan alamat utama)</label></label>
+                                    <textarea type="text" onkeyup="cekliss();" name="e_billing_address" id="e_billing_address" class="form-control" placeholder="Alamat Penagihan"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-3">
+                                    <label>Area</label>
+                                    <select name="iarea" id="iarea" class="form-control select2" onchange="return getcity(this.value);">
+                                        <option value="">Pilih Area</option>
+                                        <?php foreach ($area as $row) { ?>
+                                            <option value="<?= $row->id_area; ?>"><?= $row->e_area; ?></option>
+                                        <?php } ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Kota</label>
+                                    <select name="ecity" id="ecity" class="form-control select2" disabled="true" placholder="Kota Customer">
+                                    </select>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label>Kode Pos</label>
+                                    <input type="text" name="epostalcode" class="form-control" maxlength="5" onkeypress="return angka(event)" value="" placeholder="Kode Pos">
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>Telepon</label>
+                                    <input type="text" name="ecustomerphone" class="form-control" onkeypress="return angka(event)" maxlength="20" value="" placeholder="Nomor Telephone">
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>FAX</label>
+                                    <input type="text" name="ecustomerfax" class="form-control" maxlength="20" value="" placeholder="FAX">
+                                </div>
+
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-3">
+                                    <label>Contact Person </label>
+                                    <input type="text" name="ecustomercontact" class="form-control" value="" placeholder="Contact Person">
+                                </div>
+                                <div class="col-sm-1">
+                                    <label>Konsinyasi</label>
+                                    <input type="checkbox" class="form-check-input" name="fcustomerkonsinyasi">
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>TOP</label>
+                                    <input type="text" name="ncustomertop" class="form-control" value="0" placeholder="TOP">
+                                </div>
+                                <div class="col-sm-1">
+                                    <label>Discount 1</label>
+                                    <input type="text" name="ncustomerdiscount1" class="form-control" value="0">
+                                </div>
+                                <div class="col-sm-1">
+                                    <label>Discount 2</label>
+                                    <input type="text" name="ncustomerdiscount2" class="form-control" value="0">
+                                </div>
+                                <div class="col-sm-1">
+                                    <label>Discount 3</label>
+                                    <input type="text" name="ncustomerdiscount3" class="form-control" value="0">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Kode Harga</label>
+                                    <select name="iharga" id="iharga" class="form-control select2">
+                                        <option value="">Pilih Kode Harga</option>
+                                        <?php foreach ($harga as $row) { ?>
+                                            <option value="<?= $row->id; ?>"><?= $row->e_harga; ?></option>
+                                        <?php } ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-1">
+                                    <label>PKP</label>
+                                    <input type="checkbox" class="form-check-input" name="fcustomerpkp" id="fcustomerpkp" onclick="wajibnpwp(this.value);">
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>NPWP</label>
+                                    <input type="text" name="icustomernpwp" id="icustomernpwp" class="form-control" value="" placeholder="Nomor NPWP">
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Nama NPWP</label>
+                                    <input type="text" name="ecustomernpwpname" id="ecustomernpwpname" class="form-control" value="" placeholder="Nama NPWP">
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>Alamat NPWP</label>
+                                    <textarea type="text" name="icustomerpwpaddress" id="icustomerpwpaddress" class="form-control" placeholder="Alamat NPWP"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-3">
+                                    <label>Bank</label>
+                                    <select name="ibank" id="ibank" class="form-control select2">
+                                        <option value="">Pilih Bank</option>
+                                        <?php foreach ($bank as $row) { ?>
+                                            <option value="<?= $row->i_bank; ?>"><?= $row->e_bank_name; ?></option>
+                                        <?php } ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Nomor Rekening </label>
+                                    <input type="text" name="inorekening" id="inorekening" class="form-control" value="" placeholder="Nomor Rekening">
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Nama Rekening</label>
+                                    <input type="text" name="enamarekening" id="enamarekening" class="form-control" value="" placeholder="Nama Rekening">
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label>Kepala Partner Group</label>
+                                <div class="col-sm-3">
+                                    <label>Kategori Partner</label>
+                                    <select name="igroup" id="igroup" class="form-control select2" onchange="return cklevel();">
+                                        <option value="">Pilih Kategori Partner</option>
+                                        <?php foreach ($i_group as $igroup): ?>
+                                            <option value="<?php echo $igroup->i_supplier_group; ?>">
+                                                <?php echo $igroup->e_supplier_group_name; ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Jenis Partner</label>
+                                    <select name="itypeindustry" id="itypeindustry" class="form-control select2">
+                                        <option value="">Pilih Jenis Partner</option>
+                                        <?php foreach ($typeindustry as $itypeindustry): ?>
+                                            <option value="<?php echo $itypeindustry->i_type_industry; ?>">
+                                                <?php echo $itypeindustry->e_type_industry_name; ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Level Perusahaan</label>
+                                    <select name="ilevelcompany" id="ilevelcompany" class="form-control select2" onchange="getpusat(this.value);" disabled="true">
+                                        <option value="">Level Perusahaan</option>
+                                        <?php foreach ($levelcompany as $ilevelcompany): ?>
+                                            <option value="<?php echo $ilevelcompany->i_level; ?>">
+                                                <?php echo $ilevelcompany->e_level_name; ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Kepala Partner Group</label>
+                                    <select name="ikepalapusat" id="ikepalapusat" class="form-control select2" disabled>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-sm-offset-8 col-sm-5">
+                                    <button type="button" class="btn btn-success nextBtn btn-rounded btn-sm" onclick="return validasi();"> <i class="fa fa-save"></i>&nbsp;&nbsp;Selanjutnya</button>
+                                    <button type="button" class="btn btn-inverse btn-rounded btn-sm" onclick="show('<?= $folder; ?>/cform','#main')"> <i class="fa fa-arrow-circle-left"></i>&nbsp;&nbsp;Kembali</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <span style="color: #8B0000"><b>NOTE :</b></span><br>
+                                        <span style="color: #8B0000">* Standar Kode terdiri dari 5 (lima) kombinasi huruf dan angka</span><br>
+                                        <span style="color: #8B0000">* Susunan huruf dapat diambil dari singkatan Nama </span><br>
+                                        <span style="color: #8B0000">* Susunan angka dapat dikombinasikan antara angka 0 (nol) dengan nomor urutan terakhir pada kode sebelumnya</span><br><br>
+                                        <span style="color: #8B0000"><b>* Contoh : AA001, AA002, dst</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row setup-content" id="step-2">
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <div class="col-sm-3">
+                                    <label>Bagian Pembuat</label>
+                                    <select name="ibagian" id="ibagian" class="form-control select2" required="">
+                                        <?php if ($bagian) {
+                                            foreach ($bagian as $row) : ?>
+                                                <option value="<?= $row->i_bagian; ?>">
+                                                    <?= $row->e_bagian_name; ?>
+                                                </option>
+                                        <?php endforeach;
+                                        } ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Nomor Dokumen</label>
+                                    <div class="input-group">
+                                        <input type="hidden" name="id" id="id">
+                                        <input type="text" name="idocument" id="i_spb" readonly="" autocomplete="off" onkeyup="gede(this);" placeholder="<?= $number; ?>" maxlength="25" class="form-control input-sm" value="" aria-label="Text input with dropdown button">
+                                        <span class="input-group-addon">
+                                            <input type="checkbox" id="ceklis" aria-label="Checkbox for following text input">
+                                        </span>
+                                    </div>
+                                    <span class="notekode">Format : (<?= $number; ?>)</span><br>
+                                    <span class="notekode" id="ada" hidden="true"><b> * No. Sudah Ada!</b></span>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>Tanggal Dokumen</label>
+                                    <input type="text" id="ddocument" name="ddocument" class="form-control input-sm date" required="" readonly value="<?= date("d-m-Y"); ?>">
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>Salesman</label>
+                                    <select name="isales" id="isales" class="form-control select2" required="">
+                                    </select>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label>Penentuan Stok</label>
+                                    <div class="toggle-button-cover">
+                                        <div class="button-cover">
+                                            <div class="button b2" id="button-10">
+                                                <input type="checkbox" class="checkbox" name="f_spb_stockdaerah">
+                                                <div class="knobs">
+                                                    <span>Stok Pusat</span>
+                                                </div>
+                                                <div class="layer"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-sm-3">
+                                    <label>Nomor Referensi</label>
+                                    <input type="text" id="ireferensi" name="ireferensi" class="form-control input-sm" onkeyup="gede(this);" maxlength="20" placeholder="No Referensi Pelanggan">
+                                    <input type="hidden" id="etypespb" name="etypespb" class="form-control input-sm" value="Manual" readonly>
+                                </div>
+                                <div class="col-sm-3">
+                                    <label>Jenis Barang</label>
+                                    <select name="id_jenis_barang_keluar" id="id_jenis_barang_keluar" class="form-control select2" onchange="clear_table();">
+                                        <?php if ($jenisbarang->num_rows() > 0) {
+                                            foreach ($jenisbarang->result() as $row) : ?>
+                                                <option value="<?= $row->id; ?>">
+                                                    <?= $row->e_jenis_name; ?>
+                                                </option>
+                                        <?php endforeach;
+                                        } ?>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>Keterangan</label>
+                                    <textarea id="eremarkh" name="eremarkh" class="form-control" placeholder="Isi keterangan jika ada!"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group row">
+                                <div class="col-sm-4">
+                                    <button type="button" id="submit" class="btn btn-success btn-block btn-sm"><i class="fa fa-save mr-2"></i>Simpan</button>
+                                </div>
+                                <div class="col-sm-4">
+                                    <button type="button" class="btn btn-inverse btn-block btn-sm" onclick="show('<?= $folder; ?>/cform/index/<?= $dfrom . "/" . $dto; ?>','#main')"> <i class="fa fa-arrow-circle-left mr-2"></i>Kembali</button>
+                                </div>
+                                <div class="col-sm-4">
+                                    <button type="button" id="send" hidden="true" class="btn btn-primary btn-block btn-sm"><i class="fa fa-paper-plane-o mr-2"></i>Send</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <!-- <div class="form-group"> -->
+                            <span class="notekode"><b>Note : </b></span><br>
+                            <span class="notekode">* Harga barang jadi yang digunakan adalah harga exclude.</span><br>
+                            <span class="notekode">* Harga sesuai dengan yang di master harga jual barang jadi dan sesuai kelompok harga barang distributornya!</span><br>
+                            <span class="notekode">* Tanggal Berlaku master harga jual barang jadi sesuai tanggal dokumen.</span><br>
+                            <span class="notekode">* Area bisa disesuaikan dengan pelanggan yang ada areanya!</span>
+                            <!-- </div> -->
+                        </div>
+                        <input type="hidden" name="jml" id="jml" value="0">
+                        <div class="col-md-12" id="detail">
+                            <h3 class="box-title m-b-0">Detail Barang</h3>
+                            <div class="m-b-0">
+                                <div class="form-group row">
+                                    <label class="col-md-5">Kategori Barang</label>
+                                    <label class="col-md-6">Jenis Barang</label>
+                                    <label class="col-md-1"></label>
+                                    <div class="col-sm-5">
+                                        <select class="form-control select2" name="ikategori" id="ikategori">
+                                            <option value="all">Semua Kategori</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <select class="form-control select2" name="ijenis" id="ijenis">
+                                            <option value="all">Semua Jenis</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-1">
+                                        <button type="button" id="addrow" class="btn btn-info btn-sm"><i class="fa fa-plus mr-2"></i>Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="tabledatay" class="table color-table success-table table-bordered class" cellpadding="8" cellspacing="1" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-center" width="3%">No</th>
+                                            <!-- <th class="text-center" width="30%;">Barang</th> -->
+                                            <th class="text-center">Qty</th>
+                                            <th class="text-center">Harga</th>
+                                            <th class="text-center">Disc 123 (%)</th>
+                                            <th class="text-center">Disc (Rp.)</th>
+                                            <th class="text-center" width="12%">Total</th>
+                                            <th class="text-center">Keterangan</th>
+                                            <th class="text-center" width="3%">Act</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td class="text-right" colspan="5">Total :</td>
+                                            <td><input type="text" id="nkotor" name="nkotor" class="form-control input-sm text-right" value="0" readonly></td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right" colspan="5">Diskon :</td>
+                                            <td><input type="text" id="ndiskontotal" name="ndiskontotal" class="form-control input-sm text-right" readonly value="0"></td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right" colspan="5">DPP :</td>
+                                            <td><input type="text" id="vdpp" name="vdpp" class="form-control input-sm text-right" value="0" readonly></td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                        <tr <?= ($this->session->userdata('f_plus_ppn') == 't') ? '' : 'hidden' ?>>
+                                            <td class="text-right" colspan="5">PPN (<span id="xppn">10</span>%) :</td>
+                                            <td>
+                                                <input type="text" id="vppn" name="vppn" class="form-control input-sm text-right" value="0" readonly>
+                                                <input type="hidden" id="nppn" name="nppn" class="form-control input-sm text-right" value="0" readonly>
+                                            </td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-right" colspan="5">Grand Total :</td>
+                                            <td><input type="text" id="nbersih" name="nbersih" class="form-control input-sm text-right" value="0" readonly></td>
+                                            <td colspan="2"></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <script src="<?= base_url(); ?>assets/js/jquery.mask.min.js"></script> -->
+<script>
+    /* STEP 2 */
+    /*----------  LOAD SAAT DOKUMEN DIBUKA  ----------*/
+    $(document).ready(function() {
+        // $('#i_spb').mask('SSS-0000-0000S');
+        $('#iarea').select2();
+        $('#iharga').select2();
+        $('#ibank').select2();
+        $('#igroup').select2();
+        $('#itypeindustry').select2();
+        $('#ilevelcompany').select2();
+        $('#ikepalapusat').select2();
+        $('#ecity').select2();
+        $('#id_jenis_barang_keluar').select2();
+        $('#ibagian').select2();
+
+        /*----------  Tanggal tidak boleh kurang dari hari ini!  ----------*/
+        showCalendar('.date', 0);
+        number();
+        if ('<?= $this->session->userdata('f_plus_ppn') ?>' == 't') {
+            set_ppn();
+        }
+
+        /*----------  Cari Salesman  ----------*/
+        $('#isales').select2({
+            placeholder: 'Pilih Salesman By Customer',
+            width: '100%',
+            allowClear: true,
+            ajax: {
+                url: '<?= base_url($folder . '/cform/salesman'); ?>',
+                dataType: 'json',
+                delay: 250,
+                data: function(params) {
+                    var query = {
+                        q: params.term,
+                        'icustomer': $('#icustomer').val()
+                    }
+                    return query;
+                },
+                processResults: function(data) {
+                    return {
+                        results: data
+                    };
+                },
+                cache: false
+            }
+        });
+
+
+        /*----------  Cari Kategori Barang Sesuai Bagiannya  ----------*/
+        $('#ikategori').select2({
+            placeholder: 'Pilih Kategori',
+            width: '100%',
+            allowClear: true,
+            ajax: {
+                url: '<?= base_url($folder . '/cform/kelompok'); ?>',
+                dataType: 'json',
+                delay: 250,
+                data: function(params) {
+                    var query = {
+                        q: params.term,
+                        ibagian: $('#ibagian').val(),
+                    }
+                    return query;
+                },
+                processResults: function(data) {
+                    return {
+                        results: data,
+                    };
+                },
+                cache: false
+            }
+        }).change(function(event) {
+            $('#ijenis').val('');
+            $('#ijenis').html('');
+        });
+
+        /*----------  Cari Jenis Barang Sesuai Bagian dan Kategorinya  ----------*/
+        $('#ijenis').select2({
+            placeholder: 'Pilih Jenis',
+            width: '100%',
+            allowClear: true,
+            ajax: {
+                url: '<?= base_url($folder . '/cform/jenis'); ?>',
+                dataType: 'json',
+                delay: 250,
+                data: function(params) {
+                    var query = {
+                        q: params.term,
+                        ikategori: $('#ikategori').val(),
+                        ibagian: $('#ibagian').val(),
+                    }
+                    return query;
+                },
+                processResults: function(data) {
+                    return {
+                        results: data,
+                    };
+                },
+                cache: false
+            }
+        });
+    });
+
+    /*----------  RUBAH NO DOKUMEN (GANTI TANGGAL & BAGIAN)  ----------*/
+    $('#ibagian, #ddocument').change(function(event) {
+        number();
+        if ('<?= $this->session->userdata('f_plus_ppn') ?>' == 't') {
+            set_ppn();
+        }
+        clear_table();
+    });
+
+    /*----------  RUNNING NUMBER DOKUMEN  ----------*/
+    function number() {
+        $.ajax({
+            type: "post",
+            data: {
+                'tgl': $('#ddocument').val(),
+                'ibagian': $('#ibagian').val(),
+                'idcustomer': $('#icustomer').val(),
+            },
+            url: '<?= base_url($folder . '/cform/number'); ?>',
+            dataType: "json",
+            success: function(data) {
+                $('#i_spb').val(data);
+            },
+            error: function() {
+                swal('Error :)');
+            }
+        });
+    }
+
+    /*----------  RUNNING PPN  ----------*/
+    function set_ppn() {
+        $.ajax({
+            type: "post",
+            data: {
+                'tgl': $('#ddocument').val(),
+            },
+            url: '<?= base_url($folder . '/cform/get_ppn'); ?>',
+            dataType: "json",
+            success: function(data) {
+                $('#nppn').val(data);
+                $('#xppn').text(data);
+                hitungtotal();
+            },
+            error: function() {
+                swal('Error :)');
+            }
+        });
+    }
+
+    /*----------  UPDATE STATUS DOKUMEN  ----------*/
+    $('#send').click(function(event) {
+        statuschange('<?= $folder; ?>', $('#id').val(), '2', '<?= $dfrom . "','" . $dto; ?>');
+    });
+
+    /*----------  CEKLIS NO DOKUMEN (MANUAL)  ----------*/
+    $('#ceklis').click(function(event) {
+        if ($('#ceklis').is(':checked')) {
+            $("#i_spb").attr("readonly", false);
+        } else {
+            $("#i_spb").attr("readonly", true);
+            $("#ada").attr("hidden", true);
+            number();
+        }
+    });
+
+    /*----------  CEK NO DOKUMEN  ----------*/
+    $("#i_spb").keyup(function() {
+        $.ajax({
+            type: "post",
+            data: {
+                'kode': $(this).val(),
+                'ibagian': $('#ibagian').val(),
+            },
+            url: '<?= base_url($folder . '/cform/cekkode'); ?>',
+            dataType: "json",
+            success: function(data) {
+                if (data == 1) {
+                    $("#ada").attr("hidden", false);
+                    $("#submit").attr("disabled", true);
+                } else {
+                    $("#ada").attr("hidden", true);
+                    $("#submit").attr("disabled", false);
+                }
+            },
+            error: function() {
+                swal('Error :)');
+            }
+        });
+    });
+
+    /*----------  TAMBAH ITEM SPBD  ----------*/
+    var i = $('#jml').val();
+    $("#addrow").on("click", function() {
+        $("#jml").val(parseInt(i) + 1);
+        var no = $('#tabledatay tbody tr .no').length;
+        var newRow = $("<tr class='tr" + i + "'>");
+        var newRiw = $("<tr class='tr" + i + "'>");
+        var closeRow = $("</tr>");
+        var cols = "";
+        cols += `<td rowspan="2" class="text-center no"><spanx id="snum${i}">${no+1}</spanx></td>`;
+        cols += `<td colspan="6"><select data-nourut="${i}" id="idproduct${i}" class="form-control input-sm" name="idproduct${i}" onchange="getproduct(${i});"></select></td>`;
+        /* cols += `<td><input type="text" id="nquantity${i}" class="form-control text-right input-sm inputitem" autocomplete="off" name="nquantity${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal();"></td>`;
+        cols += `<td><input type="text" readonly class="form-control input-sm text-right" name="vharga${i}" id="vharga${i}" value="0"/></td>`;
+        cols += `<td>
+                    <div class="row">
+                        <div class="col-sm-4 pudding">
+                            <input type="text" readonly class="form-control input-sm text-right" placeholder="%1" name="ndisc1${i}" id="ndisc1${i}"/>
+                            <input type="hidden" readonly class="form-control input-sm text-right" name="vdisc1${i}" id="vdisc1${i}"/>
+                        </div>
+                        <div class="col-sm-4 pudding">
+                            <input type="text" readonly class="form-control input-sm text-right" placeholder="%2" name="ndisc2${i}" id="ndisc2${i}"/>
+                            <input type="hidden" readonly class="form-control input-sm text-right" name="vdisc2${i}" id="vdisc2${i}"/>
+                        </div>
+                        <div class="col-sm-4 pudding">
+                            <input type="text" readonly class="form-control input-sm text-right" placeholder="%3" name="ndisc3${i}" id="ndisc3${i}"/>
+                            <input type="hidden" readonly class="form-control input-sm text-right" name="vdisc3${i}" id="vdisc3${i}"/>
+                        </div>
+                    </div>
+                </td>`;
+        cols += `<td><input type="text" class="form-control input-sm text-right" name="vdiscount${i}" id="vdiscount${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal(); reformat(this);"/></td>`;
+        cols += `<td><input type="text" readonly class="form-control input-sm text-right" name="vtotal${i}" id="vtotal${i}" value="0"/><input type="hidden" readonly class="form-control input-sm text-right" name="vtotaldiskon${i}" id="vtotaldiskon${i}" value="0"/></td>`;
+        cols += `<td><input type="text" class="form-control input-sm" name="eremark${i}" id="eremark${i}" placeholder="Jika Ada!"/></td>`;*/
+        cols += `<td rowspan="2" class="text-center"><button data-delete="${i}" type="button" title="Delete" class="ibtnDel btn btn-circle btn-danger"><i class="ti-close"></i></button></td>`;
+        cols += `</tr>`;
+        newRow.append(cols);
+        $("#tabledatay").append(newRow);
+        $("#tabledatay").append(closeRow);
+        cols += `<tr>`;
+        cols += `<td><input type="text" id="nquantity${i}" class="form-control text-right input-sm inputitem" autocomplete="off" name="nquantity${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal();"></td>`;
+        cols += `<td><input type="text" class="form-control input-sm text-right" name="vharga${i}" id="vharga${i}" value="0" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this);hitungtotal();"/></td>`;
+        cols += `<td>
+                    <div class="row">
+                        <div class="col-sm-4 pudding">
+                            <input type="text" class="form-control input-sm text-right" placeholder="%1" name="ndisc1${i}" id="ndisc1${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal();" />
+                            <input type="hidden" readonly class="form-control input-sm text-right" name="vdisc1${i}" id="vdisc1${i}"/>
+                        </div>
+                        <div class="col-sm-4 pudding">
+                            <input type="text" class="form-control input-sm text-right" placeholder="%2" name="ndisc2${i}" id="ndisc2${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal();"/>
+                            <input type="hidden" readonly class="form-control input-sm text-right" name="vdisc2${i}" id="vdisc2${i}"/>
+                        </div>
+                        <div class="col-sm-4 pudding">
+                            <input type="text" class="form-control input-sm text-right" placeholder="%3" name="ndisc3${i}" id="ndisc3${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal();"/>
+                            <input type="hidden" readonly class="form-control input-sm text-right" name="vdisc3${i}" id="vdisc3${i}"/>
+                        </div>
+                    </div>
+                </td>`;
+        cols += `<td><input type="text" class="form-control input-sm text-right" name="vdiscount${i}" id="vdiscount${i}" onblur=\'if(this.value==""){this.value="0";}\' onfocus=\'if(this.value=="0"){this.value="";}\' value="0" onkeyup="angkahungkul(this); hitungtotal(); reformat(this);"/></td>`;
+        cols += `<td><input type="text" readonly class="form-control input-sm text-right" name="vtotal${i}" id="vtotal${i}" value="0"/><input type="hidden" readonly class="form-control input-sm text-right" name="vtotaldiskon${i}" id="vtotaldiskon${i}" value="0"/></td>`;
+        cols += `<td><input type="text" class="form-control input-sm" name="eremark${i}" id="eremark${i}" placeholder="Jika Ada!"/></td>`;
+        newRiw.append(cols);
+        $("#tabledatay").append(newRiw);
+        $("#tabledatay").append(closeRow);
+        // $("#tabledatay").append(newRiw);
+        $('#idproduct' + i).select2({
+            placeholder: 'Cari Kode / Nama Barang',
+            allowClear: true,
+            width: "100%",
+            type: "POST",
+            ajax: {
+                url: '<?= base_url($folder . '/cform/product/'); ?>',
+                dataType: 'json',
+                delay: 250,
+                data: function(params) {
+                    var query = {
+                        q: params.term,
+                        ikategori: $('#ikategori').val(),
+                        ijenis: $('#ijenis').val(),
+                        ibagian: $('#ibagian').val(),
+                        idharga: $('#iharga').val(),
+                        id_jenis_barang_keluar: $('#id_jenis_barang_keluar').val(),
+                    }
+                    return query;
+                },
+                processResults: function(data) {
+                    return {
+                        results: data
+                    };
+                },
+                cache: true
+            }
+        });
+        i++;
+    });
+
+    /*----------  GET DETAIL PRODUCT  ----------*/
+    function getproduct(id) {
+        $.ajax({
+            type: "post",
+            data: {
+                'idproduct': $('#idproduct' + id).val(),
+                'idharga': $('#iharga').val(),
+                'ddocument': $('#ddocument').val(),
+                'idcustomer': $('#icustomer').val(),
+                'id_jenis_barang_keluar': $('#id_jenis_barang_keluar').val(),
+            },
+            url: '<?= base_url($folder . '/cform/getproduct'); ?>',
+            dataType: "json",
+            success: function(data) {
+                if (parseInt(data.length) < 1) {
+                    swal('Maaf :(', 'Harga Barang Jadi Periode ' + $('#ddocument').val() + ' Masih Kosong, Silahkan Input di Master Harga Jual Barang Jadi!', 'error');
+                    $('#idproduct' + id).html('');
+                    $('#idproduct' + id).val('');
+                    return false;
+                }
+                if (typeof data[0] != 'undefined') {
+                    ada = false;
+                    for (var i = 0; i < $('#jml').val(); i++) {
+                        if (($('#idproduct' + id).val() == $('#idproduct' + i).val()) && (i != id)) {
+                            swal("kode : " + data[0].i_product_base + " sudah ada !!!!!");
+                            ada = true;
+                            break;
+                        } else {
+                            ada = false;
+                        }
+                    }
+                    if (!ada) {
+                        $('#vharga' + id).val(formatcemua(data[0].v_price));
+                        $('#nquantity' + id).focus();
+                        $('#ndisc1' + id).val($('#ndiskon1').val() ?? 0);
+                        $('#ndisc2' + id).val($('#ndiskon2').val() ?? 0);
+                        $('#ndisc3' + id).val($('#ndiskon3').val() ?? 0);
+                        hitungtotal();
+                    } else {
+                        $('#idproduct' + id).html('');
+                        $('#iproduct' + id).val('');
+                    }
+                } else {
+                    swal('Data tidak ada!');
+                }
+            },
+            error: function() {
+                swal('Ada kesalahan :(');
+            }
+        });
+    }
+
+    /*----------  HITUNG NILAI  ----------*/
+    function hitungtotal() {
+        var total = 0;
+        var totaldis = 0;
+        var vjumlah = 0;
+        var dpp = 0;
+        var ppn = 0;
+        var grand = 0;
+        for (var i = 0; i < $('#jml').val(); i++) {
+            if (typeof $('#idproduct' + i).val() != 'undefined') {
+                if (!isNaN(parseFloat($('#nquantity' + i).val()))) {
+                    var qty = parseFloat($('#nquantity' + i).val());
+                } else {
+                    var qty = 0;
+                }
+                var jumlah = formatulang($('#vharga' + i).val()) * qty;
+                var disc1 = formatulang($('#ndisc1' + i).val());
+                var disc2 = formatulang($('#ndisc2' + i).val());
+                var disc3 = formatulang($('#ndisc3' + i).val());
+                if (!isNaN(parseFloat($('#vdiscount' + i).val()))) {
+                    var disc4 = formatulang($('#vdiscount' + i).val());
+                } else {
+                    var disc4 = 0;
+                }
+                var ndisc1 = jumlah * (disc1 / 100);
+                var ndisc2 = (jumlah - ndisc1) * (disc2 / 100);
+                var ndisc3 = (jumlah - ndisc1 - ndisc2) * (disc3 / 100);
+
+                var vtotaldis = (ndisc1 + ndisc2 + ndisc3 + parseFloat(disc4));
+
+                var vtotal = jumlah - vtotaldis;
+
+                $('#vdisc1' + i).val(ndisc1);
+                $('#vdisc2' + i).val(ndisc2);
+                $('#vdisc3' + i).val(ndisc3);
+                $('#vtotaldiskon' + i).val(formatcemua(vtotaldis));
+                $('#vtotal' + i).val(formatcemua(jumlah));
+                $('#vtotalnet' + i).val(formatcemua(vtotal));
+                totaldis += vtotaldis;
+                vjumlah += jumlah;
+                total += vtotal;
+            }
+        }
+        $('#nkotor').val(formatcemua(vjumlah));
+        $('#ndiskontotal').val(formatcemua(totaldis));
+
+        dpp = vjumlah - totaldis;
+        ppn = dpp * (parseFloat($('#nppn').val()) / 100);
+        grand = dpp + ppn;
+
+        $('#nbersih').val(formatcemua(grand));
+        $('#vdpp').val(formatcemua(dpp));
+        $('#vppn').val(formatcemua(ppn));
+    }
+
+    /*----------  HAPUS TR  ----------*/
+    $("#tabledatay").on("click", ".ibtnDel", function(event) {
+        $('#tabledatay tbody .tr' + $(this).data('delete') + '').remove()
+        // $(this).closest(".tr"+$(this).data('delete')).remove();
+        hitungtotal();
+        obj = $('#tabledatay tr:visible').find('spanx');
+        $.each(obj, function(key, value) {
+            id = value.id;
+            $('#' + id).html(key + 1);
+        });
+    })
+
+    /*----------  VALIDASI UPDATE DATA  ----------*/
+    $("#submit").click(function(event) {
+        ada = false;
+        if (($('#ibagian').val() != '' || $('#ibagian').val() != null)) {
+            if ($('#jml').val() == 0) {
+                swal('Isi item minimal 1!');
+                return false;
+            } else {
+                $("#tabledatay tbody tr").each(function() {
+                    $(this).find("td select").each(function() {
+                        if ($(this).val() == '' || $(this).val() == null) {
+                            swal('Barang tidak boleh kosong!');
+                            ada = true;
+                        }
+                    });
+                    $(this).find("td .inputitem").each(function() {
+                        if ($(this).val() == '' || $(this).val() == null || $(this).val() == 0) {
+                            swal('Quantity Tidak Boleh Kosong Atau 0!');
+                            ada = true;
+                        }
+                    });
+                });
+                if (!ada) {
+                    swal({
+                        title: "Simpan Data Ini?",
+                        text: "Anda Dapat Membatalkannya Nanti",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonColor: 'LightSeaGreen',
+                        confirmButtonText: "Ya, Simpan!",
+                        closeOnConfirm: false
+                    }, function() {
+                        $.ajax({
+                            type: "POST",
+                            data: $("form").serialize(),
+                            url: '<?= base_url($folder . '/cform/simpan/'); ?>',
+                            dataType: "json",
+                            success: function(data) {
+                                if (data.sukses == true) {
+                                    $('#id').val(data.id);
+                                    swal("Sukses!", "No Dokumen : " + data.kode + ", Berhasil Disimpan :)", "success");
+                                    $("input").attr("disabled", true);
+                                    $("select").attr("disabled", true);
+                                    $("#submit").attr("disabled", true);
+                                    $("#addrow").attr("disabled", true);
+                                    $("#send").attr("hidden", false);
+                                } else if (data.sukses == 'ada') {
+                                    swal("Maaf :(", "No Dokumen : " + data.kode + ", Sudah Ada :(", "error");
+                                } else {
+                                    swal("Maaf :(", "No Dokumen : " + data.kode + ", Gagal Disimpan :(", "error");
+                                }
+                            },
+                            error: function() {
+                                swal("Maaf", "Data Gagal Disimpan :(", "error");
+                            }
+                        });
+                    });
+                } else {
+                    return false;
+                }
+            }
+        } else {
+            swal('Data Header Masih Ada yang Kosong!');
+            return false;
+        }
+    });
+
+    function clear_table() {
+        $("#tabledatay > tbody").remove();
+        $("#jml").val(0);
+    }
+
+
+    /* STEP 1 */
+
+    function cekliss() {
+        var alamat_utama = $('#ecustomeraddress').val();
+        var cek_alamat_kirim = $('input[name="sama_dengan1"]:checked').length > 0;
+        var cek_alamat_tagihan = $('input[name="sama_dengan2"]:checked').length > 0;
+        if (cek_alamat_kirim === true) {
+            $('#e_shipping_address').val(alamat_utama);
+        }
+
+        if (cek_alamat_tagihan === true) {
+            $('#e_billing_address').val(alamat_utama);
+        }
+    }
+
+    function cklevel() {
+        $("#ilevelcompany").attr("disabled", false);
+    }
+
+    function getpusat(id) {
+        var isuppliergroup = $('#igroup').val();
+        var ilevelcompany = $('#ilevelcompany').val();
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url($folder . '/Cform/getpusat'); ?>",
+            data: {
+                'isuppliergroup': isuppliergroup,
+                'ilevelcompany': ilevelcompany
+            },
+            dataType: 'json',
+            success: function(data) {
+                $("#ikepalapusat").html(data.kop);
+                if (data.kosong == 'kopong') {} else {
+                    $("#ikepalapusat").attr("disabled", false);
+                }
+            },
+
+            error: function(XMLHttpRequest) {
+                alert(XMLHttpRequest.responseText);
+            }
+        });
+
+        if (ilevelcompany == "PLV00") {
+            $("#ikepalapusat").attr("disabled", true);
+        } else {
+            $("#ikepalapusat").attr("disabled", false);
+        }
+    }
+
+    function getcity() {
+        $("#ecity").attr("disabled", false);
+        var iarea = $('#iarea').val();
+        $.ajax({
+            type: "POST",
+            url: "<?php echo site_url($folder . '/Cform/getcity'); ?>",
+            data: {
+                'iarea': iarea,
+            },
+            dataType: 'json',
+            success: function(data) {
+                $("#ecity").html(data.kop);
+                if (data.kosong == 'kopong') {
+                    $("#submit").attr("disabled", true);
+                } else {
+                    $("#ecity").attr("disabled", false);
+                }
+            },
+
+            error: function(XMLHttpRequest) {
+                alert(XMLHttpRequest.responseText);
+            }
+        });
+    }
+
+    function huruf(evt) {
+        var charCode = (evt.which) ? evt.which : event.keyCode
+        if ((charCode < 65 || charCode > 90) && (charCode < 97 || charCode > 122) && charCode > 32)
+            return false;
+        return true;
+    }
+
+    function wajibnpwp(id) {
+        if ($('#fcustomerpkp').is(':checked')) {
+            $("#icustomernpwp").prop('required', true);
+            $("#ecustomernpwpname").prop('required', true);
+            $("#icustomerpwpaddress").prop('required', true);
+            swal("Kolom NPWP Dan Nama NPWP WAJIB DIISI");
+        } else {
+            $("#icustomernpwp").prop('required', false);
+            $("#ecustomernpwpname").prop('required', false);
+            $("#icustomerpwpaddress").prop('required', false);
+        }
+    }
+
+    $("#icustomer").keyup(function() {
+        var kode = $(this).val();
+        $.ajax({
+            type: "post",
+            data: {
+                'kode': kode,
+            },
+            url: '<?= base_url($folder . '/cform/cekkode'); ?>',
+            dataType: "json",
+            success: function(data) {
+                if (data == 1) {
+                    $("#cek").attr("hidden", false);
+                    $("#submit").attr("disabled", true);
+                } else {
+                    $("#cek").attr("hidden", true);
+                    $("#submit").attr("disabled", false);
+                }
+            },
+            error: function() {
+                swal('Error :)');
+            }
+        });
+    });
+
+    // /* $("form").submit(function(event) {
+    //     event.preventDefault();
+    //     $("input").attr("disabled", true);
+    //     $("select").attr("disabled", true);
+    //     $("#submit").attr("disabled", true);
+    // });  */
+
+    function validasi() {
+        var icustomer = $('icustomer').val();
+        var ecustomername = $('ecustomername').val();
+        var igroup = $('#igroup').val();
+        var ilevelcompany = $('#ilevelcompany').val();
+        var ibank = $('#ibank').val();
+        var inorekening = $('#inorekening').val();
+        var enamarekening = $('#enamarekening').val();
+        var iharga = $('#iharga').val();
+        //alert (ibank);
+        if (icustomer == '' || ecustomername == '' || igroup == '' || igroup == null || igroup == '' || igroup == null || ilevelcompany == '' || ilevelcompany == null || iharga ==
+            '' || iharga == null) {
+            swal("Data Belum Lengkap");
+            return false;
+
+        } //else if(ibank != '' || ibank != null){
+        //     //alert(ibank);
+        //     if(inorekening == '' || enamarekening == ''){
+        //         //alert(inorekening);
+        //         swal("Data Rekening dan Nama Rekening harus diisi");
+        //         return false;
+        //     }else{
+        //         return true;
+        //     }
+        // }
+        else {
+            return true;
+        }
+    }
+
+
+    /* STEP WIZARD */
+    $(document).ready(function() {
+
+        var navListItems = $('div.setup-panel div a'),
+            allWells = $('.setup-content'),
+            allNextBtn = $('.nextBtn');
+
+        allWells.hide();
+
+        navListItems.click(function(e) {
+            e.preventDefault();
+            var $target = $($(this).attr('href')),
+                $item = $(this);
+
+            if (!$item.hasClass('disabled')) {
+                navListItems.removeClass('panel-info').addClass('btn-default');
+                $item.addClass('panel-info');
+                allWells.hide();
+                $target.show();
+                $target.find('input:eq(0)').focus();
+            }
+        });
+
+        allNextBtn.click(function() {
+            validasi();
+            var curStep = $(this).closest(".setup-content"),
+                curStepBtn = curStep.attr("id"),
+                nextStepWizard = $('div.setup-panel div a[href="#' + curStepBtn + '"]').parent().next().children("a"),
+                curInputs = curStep.find("input[type='text'],input[type='url']"),
+                isValid = true;
+
+            $(".form-group").removeClass("has-error");
+            for (var i = 0; i < curInputs.length; i++) {
+                if (!curInputs[i].validity.valid) {
+                    isValid = false;
+                    $(curInputs[i]).closest(".form-group").addClass("has-error");
+                }
+            }
+
+            if (isValid)
+                nextStepWizard.removeClass('disabled').trigger('click');
+        });
+
+        $('div.setup-panel div a.panel-info').trigger('click');
+    });
+</script>

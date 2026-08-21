@@ -1,0 +1,418 @@
+DEBUG: Scanning for devices in "public" via "@LOCAL"...
+DEBUG: Sending get request to 192.168.10.255...
+DEBUG: OUT Hex Dump (43 bytes):
+DEBUG: OUT 0000: 30 29 02 01  00 04 06 70  75 62 6c 69  63 a0 1c 02    0).....public...
+DEBUG: OUT 0010: 01 01 02 01  00 02 01 00  30 11 30 0f  06 0b 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 02 01 19  03 02 01 02  01 05 00                    ...........
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 41 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 28 bytes
+DEBUG: OUT         INTEGER 1 bytes 1
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 17 bytes
+DEBUG: OUT             SEQUENCE 15 bytes
+DEBUG: OUT                 OID 11 bytes .1.3.6.1.2.1.25.3.2.1.2.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: IN Hex Dump (52 bytes):
+DEBUG: IN 0000: 30 32 02 01  00 04 06 70  75 62 6c 69  63 a2 25 02    02.....public.%.
+DEBUG: IN 0010: 01 01 02 01  00 02 01 00  30 1a 30 18  06 0b 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 02 01 19  03 02 01 02  01 06 09 2b  06 01 02 01    ...........+....
+DEBUG: IN 0030: 19 03 01 05                                           ....
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 50 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 37 bytes
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         SEQUENCE 26 bytes
+DEBUG: IN             SEQUENCE 24 bytes
+DEBUG: IN                 OID 11 bytes .1.3.6.1.2.1.25.3.2.1.2.1
+DEBUG: IN                 OID 9 bytes .1.3.6.1.2.1.25.3.1.5
+DEBUG: 0.041 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=1
+DEBUG: error-status=0
+DEBUG: add_cache(addr=0x7fff7cba7ea8, addrname="192.168.10.79", uri="(null)", id="(null)", make_and_model="(null)")
+DEBUG: OUT Hex Dump (43 bytes):
+DEBUG: OUT 0000: 30 29 02 01  00 04 06 70  75 62 6c 69  63 a0 1c 02    0).....public...
+DEBUG: OUT 0010: 01 02 02 01  00 02 01 00  30 11 30 0f  06 0b 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 02 01 19  03 02 01 03  01 05 00                    ...........
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 41 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 28 bytes
+DEBUG: OUT         INTEGER 1 bytes 2
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 17 bytes
+DEBUG: OUT             SEQUENCE 15 bytes
+DEBUG: OUT                 OID 11 bytes .1.3.6.1.2.1.25.3.2.1.3.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (47 bytes):
+DEBUG: OUT 0000: 30 2d 02 01  00 04 06 70  75 62 6c 69  63 a0 20 02    0-.....public. .
+DEBUG: OUT 0010: 01 04 02 01  00 02 01 00  30 15 30 13  06 0f 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 95  0b 01 02 01  02 01 01 03  01 05 00       ...............
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 45 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 32 bytes
+DEBUG: OUT         INTEGER 1 bytes 4
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 21 bytes
+DEBUG: OUT             SEQUENCE 19 bytes
+DEBUG: OUT                 OID 15 bytes .1.3.6.1.4.1.2699.1.2.1.2.1.1.3.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (48 bytes):
+DEBUG: OUT 0000: 30 2e 02 01  00 04 06 70  75 62 6c 69  63 a0 21 02    0......public.!.
+DEBUG: OUT 0010: 01 05 02 01  00 02 01 00  30 16 30 14  06 10 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 95  0b 01 02 01  03 01 01 04  01 01 05 00    ................
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 46 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 33 bytes
+DEBUG: OUT         INTEGER 1 bytes 5
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 22 bytes
+DEBUG: OUT             SEQUENCE 20 bytes
+DEBUG: OUT                 OID 16 bytes .1.3.6.1.4.1.2699.1.2.1.3.1.1.4.1.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (40 bytes):
+DEBUG: OUT 0000: 30 26 02 01  00 04 06 70  75 62 6c 69  63 a0 19 02    0&.....public...
+DEBUG: OUT 0010: 01 03 02 01  00 02 01 00  30 0e 30 0c  06 08 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 02 01 01  06 00 05 00                              ........
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 38 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 25 bytes
+DEBUG: OUT         INTEGER 1 bytes 3
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 14 bytes
+DEBUG: OUT             SEQUENCE 12 bytes
+DEBUG: OUT                 OID 8 bytes .1.3.6.1.2.1.1.6.0
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (45 bytes):
+DEBUG: OUT 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a0 1e 02    0+.....public...
+DEBUG: OUT 0010: 01 06 02 01  00 02 01 00  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 85  01 02 01 02  01 02 01 05  00             .............
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 43 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 30 bytes
+DEBUG: OUT         INTEGER 1 bytes 6
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 19 bytes
+DEBUG: OUT             SEQUENCE 17 bytes
+DEBUG: OUT                 OID 13 bytes .1.3.6.1.4.1.641.2.1.2.1.2.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (48 bytes):
+DEBUG: OUT 0000: 30 2e 02 01  00 04 06 70  75 62 6c 69  63 a0 21 02    0......public.!.
+DEBUG: OUT 0010: 01 06 02 01  00 02 01 00  30 16 30 14  06 10 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 85  22 d5 12 64  02 01 02 01  02 01 05 00    ...."..d........
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 46 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 33 bytes
+DEBUG: OUT         INTEGER 1 bytes 6
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 22 bytes
+DEBUG: OUT             SEQUENCE 20 bytes
+DEBUG: OUT                 OID 16 bytes .1.3.6.1.4.1.674.10898.100.2.1.2.1.2.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (45 bytes):
+DEBUG: OUT 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a0 1e 02    0+.....public...
+DEBUG: OUT 0010: 01 04 02 01  00 02 01 00  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 85  01 02 01 02  01 03 01 05  00             .............
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 43 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 30 bytes
+DEBUG: OUT         INTEGER 1 bytes 4
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 19 bytes
+DEBUG: OUT             SEQUENCE 17 bytes
+DEBUG: OUT                 OID 13 bytes .1.3.6.1.4.1.641.2.1.2.1.3.1
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (46 bytes):
+DEBUG: OUT 0000: 30 2c 02 01  00 04 06 70  75 62 6c 69  63 a0 1f 02    0,.....public...
+DEBUG: OUT 0010: 01 04 02 01  00 02 01 00  30 14 30 12  06 0e 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 82  6f 03 02 01  01 01 0b 00  05 00          ....o.........
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 44 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 31 bytes
+DEBUG: OUT         INTEGER 1 bytes 4
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 20 bytes
+DEBUG: OUT             SEQUENCE 18 bytes
+DEBUG: OUT                 OID 14 bytes .1.3.6.1.4.1.367.3.2.1.1.1.11.0
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (45 bytes):
+DEBUG: OUT 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a0 1e 02    0+.....public...
+DEBUG: OUT 0010: 01 06 02 01  00 02 01 00  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 81  00 02 01 03  01 02 00 05  00             .............
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 43 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 30 bytes
+DEBUG: OUT         INTEGER 1 bytes 6
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 19 bytes
+DEBUG: OUT             SEQUENCE 17 bytes
+DEBUG: OUT                 OID 13 bytes .1.3.6.1.4.1.128.2.1.3.1.2.0
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: OUT Hex Dump (45 bytes):
+DEBUG: OUT 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a0 1e 02    0+.....public...
+DEBUG: OUT 0010: 01 04 02 01  00 02 01 00  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: OUT 0020: 01 04 01 0b  02 03 09 01  01 07 00 05  00             .............
+DEBUG: OUT Message:
+DEBUG: OUT SEQUENCE 43 bytes
+DEBUG: OUT     INTEGER 1 bytes 0
+DEBUG: OUT     OCTET STRING 6 bytes "public"
+DEBUG: OUT     Get-Request-PDU 30 bytes
+DEBUG: OUT         INTEGER 1 bytes 4
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         INTEGER 1 bytes 0
+DEBUG: OUT         SEQUENCE 19 bytes
+DEBUG: OUT             SEQUENCE 17 bytes
+DEBUG: OUT                 OID 13 bytes .1.3.6.1.4.1.11.2.3.9.1.1.7.0
+DEBUG: OUT                 NULL VALUE 0 bytes
+DEBUG: IN Hex Dump (61 bytes):
+DEBUG: IN 0000: 30 3b 02 01  00 04 06 70  75 62 6c 69  63 a2 2e 02    0;.....public...
+DEBUG: IN 0010: 01 02 02 01  00 02 01 00  30 23 30 21  06 0b 2b 06    ........0#0!..+.
+DEBUG: IN 0020: 01 02 01 19  03 02 01 03  01 04 12 45  50 53 4f 4e    ...........EPSON
+DEBUG: IN 0030: 20 4c 35 31  39 30 20 53  65 72 69 65  73              L5190 Series
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 59 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 46 bytes
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         SEQUENCE 35 bytes
+DEBUG: IN             SEQUENCE 33 bytes
+DEBUG: IN                 OID 11 bytes .1.3.6.1.2.1.25.3.2.1.3.1
+DEBUG: IN                 OCTET STRING 18 bytes "EPSON L5190 Series"
+DEBUG: 0.145 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=2
+DEBUG: error-status=0
+DEBUG: IN Hex Dump (249 bytes):
+DEBUG: IN 0000: 30 81 f6 02  01 00 04 06  70 75 62 6c  69 63 a2 81    0.......public..
+DEBUG: IN 0010: e8 02 01 04  02 01 00 02  01 00 30 81  dc 30 81 d9    ..........0..0..
+DEBUG: IN 0020: 06 0f 2b 06  01 04 01 95  0b 01 02 01  02 01 01 03    ..+.............
+DEBUG: IN 0030: 01 04 81 c5  4d 46 47 3a  45 50 53 4f  4e 3b 43 4d    ....MFG:EPSON;CM
+DEBUG: IN 0040: 44 3a 45 53  43 50 4c 32  2c 42 44 43  2c 44 34 2c    D:ESCPL2,BDC,D4,
+DEBUG: IN 0050: 44 34 50 58  2c 45 53 43  50 52 32 2c  45 4e 44 34    D4PX,ESCPR2,END4
+DEBUG: IN 0060: 2c 47 45 4e  45 50 3b 4d  44 4c 3a 4c  35 31 39 30    ,GENEP;MDL:L5190
+DEBUG: IN 0070: 20 53 65 72  69 65 73 3b  43 4c 53 3a  50 52 49 4e     Series;CLS:PRIN
+DEBUG: IN 0080: 54 45 52 3b  44 45 53 3a  45 50 53 4f  4e 20 4c 35    TER;DES:EPSON L5
+DEBUG: IN 0090: 31 39 30 20  53 65 72 69  65 73 3b 43  49 44 3a 45    190 Series;CID:E
+DEBUG: IN 00a0: 70 73 6f 6e  52 47 42 3b  46 49 44 3a  46 58 41 2c    psonRGB;FID:FXA,
+DEBUG: IN 00b0: 44 50 4e 2c  57 46 41 2c  45 54 41 2c  41 46 41 2c    DPN,WFA,ETA,AFA,
+DEBUG: IN 00c0: 44 41 4e 2c  57 52 41 3b  52 49 44 3a  35 30 3b 44    DAN,WRA;RID:50;D
+DEBUG: IN 00d0: 44 53 3a 30  32 32 35 30  30 3b 45 4c  47 3a 31 31    DS:022500;ELG:11
+DEBUG: IN 00e0: 36 32 3b 53  4e 3a 35 38  33 35 34 45  35 41 33 30    62;SN:58354E5A30
+DEBUG: IN 00f0: 33 32 33 31  33 38 38 34  3b                          32313884;
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 246 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 232 bytes
+DEBUG: IN         INTEGER 1 bytes 4
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         SEQUENCE 220 bytes
+DEBUG: IN             SEQUENCE 217 bytes
+DEBUG: IN                 OID 15 bytes .1.3.6.1.4.1.2699.1.2.1.2.1.1.3.1
+DEBUG: IN                 OCTET STRING 197 bytes "MFG:EPSON;CMD:ESCPL2,BDC,D4,D4PX,ESCPR2,END4,GENEP;MDL:L5190 Series;CLS:PRINTER;DES:EPSON L5190 Series;CID:EpsonRGB;FID:FXA,DPN,WFA,ETA,AFA,DAN,WRA;RID:50;DDS:022500;ELG:1162;SN:58354E5A3032313884;"
+DEBUG: 0.206 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=4
+DEBUG: error-status=0
+DEBUG: IN Hex Dump (80 bytes):
+DEBUG: IN 0000: 30 4e 02 01  00 04 06 70  75 62 6c 69  63 a2 41 02    0N.....public.A.
+DEBUG: IN 0010: 01 05 02 01  00 02 01 00  30 36 30 34  06 10 2b 06    ........0604..+.
+DEBUG: IN 0020: 01 04 01 95  0b 01 02 01  03 01 01 04  01 01 04 20    ............... 
+DEBUG: IN 0030: 6c 70 72 3a  2f 2f 31 39  32 2e 31 36  38 2e 31 30    lpr://192.168.10
+DEBUG: IN 0040: 2e 37 39 3a  35 31 35 2f  50 41 53 53  54 48 52 55    .79:515/PASSTHRU
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 78 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 65 bytes
+DEBUG: IN         INTEGER 1 bytes 5
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         SEQUENCE 54 bytes
+DEBUG: IN             SEQUENCE 52 bytes
+DEBUG: IN                 OID 16 bytes .1.3.6.1.4.1.2699.1.2.1.3.1.1.4.1.1
+DEBUG: IN                 OCTET STRING 32 bytes "lpr://192.168.10.79:515/PASSTHRU"
+DEBUG: 0.267 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=5
+DEBUG: error-status=0
+DEBUG: IN Hex Dump (40 bytes):
+DEBUG: IN 0000: 30 26 02 01  00 04 06 70  75 62 6c 69  63 a2 19 02    0&.....public...
+DEBUG: IN 0010: 01 03 02 01  00 02 01 00  30 0e 30 0c  06 08 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 02 01 01  06 00 04 00                              ........
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 38 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 25 bytes
+DEBUG: IN         INTEGER 1 bytes 3
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         INTEGER 1 bytes 0
+DEBUG: IN         SEQUENCE 14 bytes
+DEBUG: IN             SEQUENCE 12 bytes
+DEBUG: IN                 OID 8 bytes .1.3.6.1.2.1.1.6.0
+DEBUG: IN                 OCTET STRING 0 bytes "(null)"
+DEBUG: 0.274 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=3
+DEBUG: error-status=0
+DEBUG: IN Hex Dump (45 bytes):
+DEBUG: IN 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a2 1e 02    0+.....public...
+DEBUG: IN 0010: 01 06 02 01  02 02 01 01  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 04 01 85  01 02 01 02  01 02 01 05  00             .............
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 43 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 30 bytes
+DEBUG: IN         INTEGER 1 bytes 6
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         SEQUENCE 19 bytes
+DEBUG: IN             SEQUENCE 17 bytes
+DEBUG: IN                 OID 13 bytes .1.3.6.1.4.1.641.2.1.2.1.2.1
+DEBUG: IN                 NULL VALUE 0 bytes
+DEBUG: 0.282 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=6
+DEBUG: error-status=2
+DEBUG: IN Hex Dump (48 bytes):
+DEBUG: IN 0000: 30 2e 02 01  00 04 06 70  75 62 6c 69  63 a2 21 02    0......public.!.
+DEBUG: IN 0010: 01 06 02 01  02 02 01 01  30 16 30 14  06 10 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 04 01 85  22 d5 12 64  02 01 02 01  02 01 05 00    ...."..d........
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 46 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 33 bytes
+DEBUG: IN         INTEGER 1 bytes 6
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         SEQUENCE 22 bytes
+DEBUG: IN             SEQUENCE 20 bytes
+DEBUG: IN                 OID 16 bytes .1.3.6.1.4.1.674.10898.100.2.1.2.1.2.1
+DEBUG: IN                 NULL VALUE 0 bytes
+DEBUG: 0.293 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=6
+DEBUG: error-status=2
+DEBUG: IN Hex Dump (45 bytes):
+DEBUG: IN 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a2 1e 02    0+.....public...
+DEBUG: IN 0010: 01 04 02 01  02 02 01 01  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 04 01 85  01 02 01 02  01 03 01 05  00             .............
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 43 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 30 bytes
+DEBUG: IN         INTEGER 1 bytes 4
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         SEQUENCE 19 bytes
+DEBUG: IN             SEQUENCE 17 bytes
+DEBUG: IN                 OID 13 bytes .1.3.6.1.4.1.641.2.1.2.1.3.1
+DEBUG: IN                 NULL VALUE 0 bytes
+DEBUG: 0.302 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=4
+DEBUG: error-status=2
+DEBUG: IN Hex Dump (46 bytes):
+DEBUG: IN 0000: 30 2c 02 01  00 04 06 70  75 62 6c 69  63 a2 1f 02    0,.....public...
+DEBUG: IN 0010: 01 04 02 01  02 02 01 01  30 14 30 12  06 0e 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 04 01 82  6f 03 02 01  01 01 0b 00  05 00          ....o.........
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 44 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 31 bytes
+DEBUG: IN         INTEGER 1 bytes 4
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         SEQUENCE 20 bytes
+DEBUG: IN             SEQUENCE 18 bytes
+DEBUG: IN                 OID 14 bytes .1.3.6.1.4.1.367.3.2.1.1.1.11.0
+DEBUG: IN                 NULL VALUE 0 bytes
+DEBUG: 0.311 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=4
+DEBUG: error-status=2
+DEBUG: IN Hex Dump (45 bytes):
+DEBUG: IN 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a2 1e 02    0+.....public...
+DEBUG: IN 0010: 01 06 02 01  02 02 01 01  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 04 01 81  00 02 01 03  01 02 00 05  00             .............
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 43 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 30 bytes
+DEBUG: IN         INTEGER 1 bytes 6
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         SEQUENCE 19 bytes
+DEBUG: IN             SEQUENCE 17 bytes
+DEBUG: IN                 OID 13 bytes .1.3.6.1.4.1.128.2.1.3.1.2.0
+DEBUG: IN                 NULL VALUE 0 bytes
+DEBUG: 0.320 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=6
+DEBUG: error-status=2
+DEBUG: IN Hex Dump (45 bytes):
+DEBUG: IN 0000: 30 2b 02 01  00 04 06 70  75 62 6c 69  63 a2 1e 02    0+.....public...
+DEBUG: IN 0010: 01 04 02 01  02 02 01 01  30 13 30 11  06 0d 2b 06    ........0.0...+.
+DEBUG: IN 0020: 01 04 01 0b  02 03 09 01  01 07 00 05  00             .............
+DEBUG: IN Message:
+DEBUG: IN SEQUENCE 43 bytes
+DEBUG: IN     INTEGER 1 bytes 0
+DEBUG: IN     OCTET STRING 6 bytes "public"
+DEBUG: IN     Get-Response-PDU 30 bytes
+DEBUG: IN         INTEGER 1 bytes 4
+DEBUG: IN         INTEGER 1 bytes 2
+DEBUG: IN         INTEGER 1 bytes 1
+DEBUG: IN         SEQUENCE 19 bytes
+DEBUG: IN             SEQUENCE 17 bytes
+DEBUG: IN                 OID 13 bytes .1.3.6.1.4.1.11.2.3.9.1.1.7.0
+DEBUG: IN                 NULL VALUE 0 bytes
+DEBUG: 0.334 Received data from 192.168.10.79...
+DEBUG: community="public"
+DEBUG: request-id=4
+DEBUG: error-status=2
+network lpd://192.168.10.79:515/PASSTHRU "EPSON L5190 Series" "EPSON L5190 Series" "MFG:EPSON;CMD:ESCPL2,BDC,D4,D4PX,ESCPR2,END4,GENEP;MDL:L5190 Series;CLS:PRINTER;DES:EPSON L5190 Series;CID:EpsonRGB;FID:FXA,DPN,WFA,ETA,AFA,DAN,WRA;RID:50;DDS:022500;ELG:1162;SN:58354E5A3032313884;" ""
+DEBUG: 4.337 Scan complete!

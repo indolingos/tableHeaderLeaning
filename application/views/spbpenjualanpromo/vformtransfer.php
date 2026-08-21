@@ -1,0 +1,644 @@
+<style type="text/css">
+    .pudding {
+        padding-left: 3px;
+        padding-right: 3px;
+        font-size: 14px;
+        background-color: #e1f1e4;
+    }
+
+    .mw-8 {
+        min-width: 8rem !important;
+    }
+
+    .mw-16 {
+        min-width: 16rem !important;
+    }
+
+    @keyframes highlightFade {
+        0% {
+            background-color: #fbfb78;
+            /* awal: kuning */
+        }
+
+        100% {
+            background-color: #ffffff;
+            /* akhir: putih */
+        }
+    }
+
+    @keyframes highlightFade2 {
+        0% {
+            background-color: #fb7878;
+            /* awal: kuning */
+        }
+
+        100% {
+            background-color: #ffffff;
+            /* akhir: putih */
+        }
+    }
+
+    tr.highlightable {
+        animation: highlightFade 8s ease-out;
+    }
+
+    td.highlightable2 {
+        animation: highlightFade2 8s ease-out;
+    }
+</style>
+<form>
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-plus"></i> &nbsp; <?= $title; ?> <a href="#"
+                        onclick="show('<?= $folder; ?>/cform/index/<?= $dfrom . "/" . $dto . "/" . $istatus; ?>','#main'); return false;"
+                        class="btn btn-info btn-sm pull-right"><i class="fa fa-list"></i></i>&nbsp; <?= $title_list; ?></a>
+                </div>
+                <div class="panel-body table-responsive">
+                    <div class="col-md-12">
+                        <div class="form-group row">
+                            <label class="col-md-6">Bagian Pembuat</label>
+                            <label class="col-md-6">Distributor</label>
+                            <div class="col-sm-6">
+                                <select name="ibagian" id="ibagian" class="form-control select2" required="">
+                                    <?php if ($bagian) {
+                                        foreach ($bagian as $row): ?>
+                                            <option value="<?= $row->i_bagian; ?>">
+                                                <?= $row->e_bagian_name; ?>
+                                            </option>
+                                    <?php endforeach;
+                                    } ?>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="text" readonly="" name="ecustomer" class="form-control input-sm" value="<?= $data->e_customer_name; ?>">
+                                <input type="hidden" id="etypespb" name="etypespb" class="form-control input-sm" value="Transfer" readonly>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-6">Kelompok Harga</label>
+                            <label class="col-md-6">Promo</label>
+                            <div class="col-sm-6">
+                                <input type="hidden" name="dataop" id="dataop" value="<?= $dataop; ?>">
+                                <input type="hidden" name="idcustomer" id="idcustomer" value="<?= $idcustomer; ?>">
+                                <input type="hidden" name="idharga" value="<?= $data->id_harga_kode; ?>">
+                                <input type="hidden" name="idarea" value="<?= $data->id_area; ?>">
+                                <input type="hidden" name="vdiscount1" value="<?= $data->v_customer_discount; ?>">
+                                <input type="hidden" name="vdiscount2" value="<?= $data->v_customer_discount2; ?>">
+                                <input type="hidden" name="vdiscount3" value="<?= $data->v_customer_discount3; ?>">
+                                <input type="text" readonly="" name="eharga" class="form-control input-sm" value="<?= $data->i_harga . ' - ' . $data->e_harga; ?>">
+                            </div>
+                            <div class="col-sm-6">
+                                <select name="ipromo" id="ipromo" class="form-control select2" required data-placeholder="Pilih Promo">
+                                    <option value="">Pilih Promo</option>
+                                    <?php /*if ($promo) {
+                                        foreach ($promo as $row): ?>
+                                            <option value="<?= $row->id_promo; ?>">
+                                                <?= $row->i_promo_code . ' ~ ' . $row->e_promo_name; ?>
+                                            </option>
+                                    <?php endforeach;
+                                    } */ ?>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" id="submit" class="btn btn-block btn-success btn-rounded btn-sm"><i class="fa fa-save"></i>&nbsp;&nbsp;Simpan</button>&nbsp;
+                            </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-block btn-inverse btn-rounded btn-sm" onclick="show('<?= $folder; ?>/cform/transfer/<?= $dfrom . "/" . $dto . "/" . $idcustomer; ?>','#main')"> <i class="fa fa-arrow-circle-left"></i>&nbsp;&nbsp;Kembali</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <span class="notekode"><b>Note : </b></span><br>
+                            <span class="notekode">* Harga barang jadi, sesuai yang di master harga jual barang jadi berdasarkan kelompok harga distributor!</span><br>
+                            <span class="notekode">* Apabila ada item yang tidak muncul, mohon untuk dicek di master harga jual barang jadi sesuai kelompok harga distributornya!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php $i = 0;
+    if ($datadetail) { ?>
+        <div class="white-box" id="detail">
+            <div class="col-sm-6">
+                <h3 class="box-title m-b-0">Detail Order Pembelian (OP)</h3>
+            </div>
+            <div class="col-sm-12">
+                <div class="table-responsive">
+                    <table id="tabledatay" class="table color-table success-table table-bordered class" cellpadding="8" cellspacing="1" width="100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center" width="3%">No</th>
+                                <th class="text-center" width="10%;">Kode</th>
+                                <th class="text-center" width="10%;">Kode<br /><span class="font-italic">(Transfer)</span></th>
+                                <th class="text-center" width="30%;">Nama Barang</th>
+                                <th class="text-center" width="10%;">Warna</th>
+                                <th class="text-center" width="7%">Sisa FC</th>
+                                <th class="text-center" width="7%">Stock</th>
+                                <th class="text-center" width="7%">Stock <br>Outstanding</th>
+                                <th class="text-center" width="7%">Qty OP <br>Kumulatif</th>
+                                <th class="text-center" width="7%">Qty DO <br>Kumulatif</th>
+                                <th class="text-center" width="7%">Qty OP <br> Distributor</th>
+                                <th class="text-center" width="7%">Qty OP <br> Per Warna</th>
+                                <th class="text-center" width="10%">Diskon 1</th>
+                                <th class="text-center" width="10%">Diskon 2</th>
+                                <th class="text-center" width="10%">Diskon 3</th>
+                                <th class="text-center" width="12%">Harga</th>
+                                <th class="text-center" width="20%">Keterangan</th>
+                                <th class="text-center" width="5%">Act</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php /** unik id_product */ $unique = []; ?>
+                            <?php $no = 0;
+                            $group = "";
+                            foreach ($datadetail as $key) {
+                                $identifier = "$key->i_op-$key->id_product_base";
+                                if (in_array($identifier, $unique)) {
+                                    continue;
+                                }
+                                array_push($unique, $identifier);
+
+                                $no++;
+                                if ($group == "") { ?>
+                                    <tr class="pudding">
+                                        <td colspan="17">Nomor Referensi : <b><?= $key->i_op; ?></b> &nbsp;&nbsp;-&nbsp;&nbsp; Tanggal Referensi : <b><?= $key->d_referensi; ?></b> &nbsp;&nbsp;-&nbsp;&nbsp; Area : <b><?= $key->i_area . ' - ' . $key->e_area; ?></b></td>
+                                    </tr>
+                                    <?php
+                                } else {
+                                    if ($group != $key->i_op) { ?>
+                                        <tr class="pudding">
+                                            <td colspan="17">Nomor Referensi : <b><?= $key->i_op; ?></b> &nbsp;&nbsp;-&nbsp;&nbsp; Tanggal Referensi : <b><?= $key->d_referensi; ?></b> &nbsp;&nbsp;-&nbsp;&nbsp; Area : <b><?= $key->i_area . ' - ' . $key->e_area; ?></b></td>
+                                        </tr>
+                                <?php $no = 1;
+                                    }
+                                }
+                                $group = $key->i_op; ?>
+                                <tr id="warna_tr_<?= $i; ?>" class="warna">
+                                    <td class="text-center"><?= $no; ?></td>
+                                    <td><input readonly class="form-control input-sm" style="min-width: 100px; max-width: 1000px;" type="text" id="i_product<?= $i; ?>" name="i_product<?= $i; ?>" value="<?= $key->i_product_base; ?>">
+                                        <input type="hidden" id="iop<?= $i; ?>" name="iop<?= $i; ?>" value="<?= $key->i_op; ?>">
+                                        <input type="hidden" id="dop<?= $i; ?>" name="dop<?= $i; ?>" value="<?= $key->d_referensi; ?>">
+                                        <input type="hidden" name="idarea<?= $i; ?>" value="<?= $key->id_area; ?>">
+                                        <input type="hidden" id="idproduct<?= $i; ?>" name="idproduct<?= $i; ?>" value="<?= $key->id_product_base; ?>">
+                                        <input type="hidden" id="fisbrgjadi<?= $i; ?>" name="fisbrgjadi<?= $i; ?>" value="<?= $key->f_is_brg_jadi; ?>">
+                                    </td>
+                                    <td><input readonly class="form-control input-sm" style="min-width: 100px; max-width: 1000px;" type="text" id="i_product<?= $i; ?>" name="i_product<?= $i; ?>" value="<?= $key->i_product; ?>">
+                                    </td>
+                                    <td><input readonly class="form-control input-sm" type="text" style="min-width: 480px; max-width: 1000px;" value="<?= $key->e_product_basename; ?>"></td>
+                                    <td><input readonly class="form-control input-sm" type="text" style="min-width: 100px; max-width: 1000px;" value="<?= $key->e_color_name; ?>"></td>
+                                    <td><input readonly class="form-control input-sm text-right" style="min-width: 100px; max-width: 1000px;" type="text" id="fc<?= $i; ?>" value="<?= $key->fc; ?>"></td>
+                                    <td><input readonly class="form-control input-sm text-right" style="min-width: 100px; max-width: 1000px;" type="text" id="n_stock<?= $i; ?>" value="<?= $key->saldo_akhir; ?>"></td>
+                                    <td><input readonly class="form-control input-sm text-right" style="min-width: 100px; max-width: 1000px;" type="text" id="n_stock_os<?= $i; ?>" value="<?= $key->n_stock_outstanding; ?>"></td>
+                                    <td><input readonly class="form-control input-sm text-right" style="min-width: 100px; max-width: 1000px;" type="text" id="n_op_kumulatif<?= $i; ?>" value="<?= $key->n_op_kumulatif; ?>"></td>
+                                    <td><input readonly class="form-control input-sm text-right" style="min-width: 100px; max-width: 1000px;" type="text" id="n_do_kumulatif<?= $i; ?>" value="<?= $key->n_do_kumulatif; ?>"></td>
+                                    <td><input readonly class="form-control input-sm text-right" style="min-width: 100px; max-width: 1000px;" type="text" id="n_order<?= $i; ?>" value="<?= $key->n_order; ?>"></td>
+                                    <td><input class="form-control input-sm text-right inputitem <?= $key->i_product . $key->i_op; ?>" style="min-width: 100px; max-width: 1000px;" type="text" id="qty<?= $i; ?>" name="qty<?= $i; ?>" value="<?= /* ($key->n_order_warna > $key->fc) ? $key->fc : */ $key->n_order_warna; ?>" placeholder="0" autocomplete="off" onblur="if(this.value==''){this.value='0';}" onfocus="if(this.value=='0'){this.value='';}" onkeyup="angkahungkul(this);ngetang(<?= $i; ?>)"></td>
+                                    <td><input class="form-control input-sm text-right" readonly style="min-width: 100px; max-width: 1000px;" type="text" name="n_diskon1_<?= $i; ?>" id="n_diskon1_<?= $i; ?>" value="<?= $data->v_customer_discount; ?>"></td>
+                                    <td><input class="form-control input-sm text-right" readonly style="min-width: 100px; max-width: 1000px;" type="text" name="n_diskon2_<?= $i; ?>" id="n_diskon2_<?= $i; ?>" value="<?= $data->v_customer_discount2; ?>"></td>
+                                    <td><input class="form-control input-sm text-right" readonly style="min-width: 100px; max-width: 1000px;" type="text" name="n_diskon3_<?= $i; ?>" id="n_diskon3_<?= $i; ?>" value="<?= $data->v_customer_discount3; ?>"></td>
+                                    <td><input class="form-control input-sm text-right" readonly style="min-width: 100px; max-width: 1000px;" type="text" name="harga<?= $i; ?>" id="harga<?= $i; ?>" value="<?= number_format($key->v_price); ?>"></td>
+                                    <td><input class="form-control input-sm" type="text" style="min-width: 350px; max-width: 1000px;" name="eremark<?= $i; ?>" value="<?= $key->e_op_remark; ?>"></td>
+                                    <?php $is_disabled = ($key->id_product_base != null) ? '' : 'disabled'; ?>
+                                    <td class="text-center"><input class="text-center form-control checkbox" style="min-width: 50px;" onclick="cek(<?= $i; ?>);" type="checkbox" id="ceklis<?= $i; ?>" name="ceklis<?= $i; ?>" <?= $is_disabled ?>></td>
+                                </tr>
+                            <?php $i++;
+                            } ?>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="jml" id="jml" value="<?= $i; ?>">
+    <?php } else { ?>
+        <div class="white-box">
+            <div class="card card-outline-danger text-center text-dark">
+                <div class="card-block">
+                    <footer>
+                        <cite title="Source Title"><b>Item Tidak Ada, Silahkan Cek Kesesuain Master Dengan Kode Barang Pelanggan!</b></cite>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    <?php } ?>
+</form>
+<script>
+    /*----------  LOAD SAAT DOKUMEN DIBUKA  ----------*/
+    $(document).ready(function() {
+        $('.select2').select2();
+
+        fixedtable($('#tabledatay'));
+
+        $("#ipromo").select2({
+            dropdownAutoWidth: true,
+            width: "100%",
+            allowClear: true,
+            ajax: {
+                url: "<?= base_url($folder . '/cform/get_promo'); ?>",
+                dataType: "json",
+                delay: 250,
+                data: function(params) {
+                    var query = {
+                        q: params.term,
+                        tanggal: $("#ddocument").val(),
+                    };
+                    return query;
+                },
+                processResults: function(data) {
+                    return {
+                        results: data,
+                    };
+                },
+                cache: false,
+            },
+        }).change(function(event) {
+            $.ajax({
+                type: "post",
+                data: {
+                    "i_promo": $(this).val(),
+                    "idcustomer": $('#idcustomer').val()
+                },
+                url: "<?= base_url($folder . '/cform/get_promo_transfer'); ?>",
+                dataType: "json",
+                success: function(data) {
+                    if (data["promo"] != null) {
+                        $("#f_all_product").val(data["promo"][0]["f_all_product"]);
+                        $("#f_all_customer").val(data["promo"][0]["f_all_customer"]);
+                        $("#f_all_area").val(data["promo"][0]["f_all_area"]);
+                        $("#n_promo_discount1").val(data["promo"][0]["n_promo_discount1"]);
+                        $("#n_promo_discount2").val(data["promo"][0]["n_promo_discount2"]);
+                        $("#f_plus_discount").val(data["promo"][0]["f_plus_discount"]);
+                        if (data["header"] != null) {
+                            let diskon1 = data["header"][0]["n_customer_discount1"];
+                            let diskon2 = data["header"][0]["n_customer_discount2"];
+                            let diskon3 = data["header"][0]["n_customer_discount3"];
+                            let diskon4 = data["header"][0]["n_customer_discount4"];
+                            let f_plus = $("#f_plus_discount").val();
+                            /* let diskon1 = data["header"][0]["n_customer_discount1"];
+                            let diskon2 = data["header"][0]["n_customer_discount2"];
+                            let diskon3 = data["promo"][0]["n_promo_discount1"];
+                            let diskon4 = data["promo"][0]["n_promo_discount2"];
+                            let f_plus = data["promo"][0]["f_plus_discount"];
+                            if (parseInt(diskon1) > 0 && parseInt(diskon2) > 0 && f_plus == 't') {
+                                diskon1 = diskon1;
+                                diskon2 = diskon2;
+                                diskon3 = diskon3;
+                                diskon4 = diskon4;
+                            } else if (parseInt(diskon1) > 0 && parseInt(diskon2) <= 0 && f_plus == 't') {
+                                diskon1 = diskon1;
+                                diskon2 = diskon3;
+                                diskon3 = diskon4;
+                                diskon4 = 0;
+                            } else if (parseInt(diskon1) <= 0 && parseInt(diskon2) <= 0 && f_plus == 't') {
+                                diskon1 = diskon3;
+                                diskon2 = diskon4;
+                                diskon3 = 0;
+                                diskon4 = 0;
+                            } else {
+                                diskon1 = 0;
+                                diskon2 = 0;
+                                diskon3 = 0;
+                                diskon4 = 0;
+                            } */
+                            if (data["product"] != null) {
+                                $('.warna').css('background-color', '');
+                                $('.checkbox').prop('disabled', true);
+                                $('.checkbox').prop('checked', false);
+                                let i_product_promo;
+                                let v_price;
+                                let i_product;
+                                for (let index = 0; index < data["product"].length; index++) {
+                                    i_product_promo = data["product"][index]['id'];
+                                    v_price = data["product"][index]['v_unit_price'];
+                                    for (let i = 0; i < $('#jml').val(); i++) {
+                                        i_product = $("#idproduct" + i).val();
+                                        // console.log(i_product_promo, i_product);
+                                        if (i_product_promo == i_product) {
+                                            $('#warna_tr_' + i).css('background-color', /* '#FB9678' */ '#78d8fb');
+                                            $('#ceklis' + i).prop('disabled', false);
+                                            $('#ceklis' + i).prop('checked', true);
+                                            $('#n_diskon1_' + i).val(diskon1);
+                                            $('#n_diskon2_' + i).val(diskon2);
+                                            $('#n_diskon3_' + i).val(diskon3);
+                                            $('#harga' + i).val(v_price);
+                                        }
+                                        /* else{
+                                                                                $('#warna_tr_'+i).css('background-color', '');
+                                                                            } */
+                                    }
+
+                                }
+
+                            }
+                        }
+                    } else {
+                        swal("Non-existent data : (");
+                    }
+
+
+                },
+                error: function() {
+                    swal("500 internal server error : (");
+                },
+            });
+        });
+    });
+
+    /*----------  VALIDASI CEKLIS SEMUA  ----------*/
+    $('#ceklisall').click(function(event) {
+        /** kondisi styling highlight */
+        let tdErrorPosition = 0;
+        $('#tabledatay input[id*="fc"]').each(function() {
+            if ($(this).hasClass('highlight')) {
+                $(this).removeClass('highlight');
+            }
+        })
+
+
+        var valid = true;
+        if (this.checked) {
+            var x = 0 - 1;
+            $(':checkbox').each(function() {
+                this.checked = true;
+                if (typeof $('#qty' + x).val() != 'undefined' && typeof $('#fc' + x).val() != 'undefined') {
+                    if (parseInt($('#qty' + x).val()) > parseInt($('#fc' + x).val()) && $('#fisbrgjadi' + x).val() == 't') {
+                        valid = false;
+                        tdErrorPosition = x;
+                        $('#ceklis' + x).attr('checked', false);
+                    }
+                }
+                x++;
+            });
+        } else {
+            $(':checkbox').each(function() {
+                this.checked = false;
+            });
+        }
+        if (valid == false) {
+            swal('Maaf :(', 'Qty SPB tidak boleh lebih dari Qty Sisa FC!!!', 'error');
+            $('#tabledatay input[id="fc' + tdErrorPosition + '"]').addClass('highlight');
+            return false;
+        }
+    });
+
+    /*----------  VALIDASI CEKLIS SATU  ----------*/
+    function cek(i) {
+        /** kondisi styling highlight */
+        $('#tabledatay input[id*="fc"]').each(function() {
+            if ($(this).hasClass('highlight')) {
+                $(this).removeClass('highlight');
+            }
+        })
+
+        if ($('#ceklis' + i).is(':checked')) {
+            if (parseInt($('#qty' + i).val()) > parseInt($('#fc' + i).val()) && $('#fisbrgjadi' + i).val() == 't') {
+                swal('Maaf :(', 'Qty SPB tidak boleh lebih dari Qty Sisa FC!!!', 'error');
+                $('#ceklis' + i).attr('checked', false);
+                $('#tabledatay input[id="fc' + i + '"]').addClass('highlight');
+                return false;
+            }
+        }
+    }
+
+    /*----------  VALIDASI INPUT SPB  ----------*/
+    function ngetang(i) {
+        /** kondisi styling highlight */
+        $('#tabledatay input[id*="fc"]').each(function() {
+            if ($(this).hasClass('highlight')) {
+                $(this).removeClass('highlight');
+            }
+        })
+
+        if (parseInt($('#qty' + i).val()) > parseInt($('#fc' + i).val()) && $('#fisbrgjadi' + i).val() == 't') {
+            swal('Maaf :(', 'Qty SPB tidak boleh lebih dari Qty Sisa FC!!!', 'error');
+            $('#tabledatay input[id="fc' + i + '"]').addClass('highlight');
+            $('#qty' + i).val( /* $('#fc'+i).val() */ 0);
+        }
+    }
+
+    /*----------  VALIDASI UPDATE DATA  ----------*/
+    $("#submit").click(function(event) {
+        let promo = $('#ipromo').val();
+        if (promo == '') {
+            swal('Promo harus dipilih!');
+        } else {
+            $.ajax({
+                type: "POST",
+                data: {
+                    dataop: $("#dataop").val(),
+                    idcustomer: $("#idcustomer").val(),
+                },
+                url: '<?= base_url($folder . '/cform/checkreferensi/'); ?>',
+                dataType: "json",
+                success: function(data) {
+                    if (data.sukses == true) {
+                        if ($("#tabledatay input:checkbox:checked").length > 0) {
+                            ada = false;
+                            if (($('#ibagian').val() != '' || $('#ibagian').val() != null) && ($('#idcustomer').val() != '' || $('#idcustomer').val() != null)) {
+                                if ($('#jml').val() == 0) {
+                                    swal('Isi item minimal 1!');
+                                    return false;
+                                } else {
+                                    for (var i = 0; i <= $('#jml').val(); i++) {
+                                        if ($('#ceklis' + i).is(':checked')) {
+                                            /* if (parseFloat($('#qty'+i).val()) % 1 != 0) {
+                                                swal('Quantity Tidak Boleh Ada Desimal');
+                                                return false;
+                                            } else { */
+                                            var i_product = $("#i_product" + i).val();
+                                            var i_op = $("#iop" + i).val();
+                                            var order = parseFloat($('#n_order' + i).val());
+                                            //var qty = parseFloat($('#qty'+i).val());
+                                            var sum = 0;
+                                            $('.' + i_product + i_op).each(function() {
+
+                                                var check = $(this).closest('tr').find('[type=checkbox]');
+                                                //swal(""+check);
+
+                                                if (check.is(':checked')) {
+                                                    sum += parseFloat(this.value);
+                                                }
+
+                                            });
+                                            swal(sum + " " + order);
+                                            if (sum > order) {
+                                                swal('Quantity ' + i_product + ' Tidak Boleh Lebih Dari OP ' + order);
+                                                $('#qty' + i).focus();
+                                                return false;
+                                            }
+                                            // }
+
+                                            // var row = $("#i_product"+i).closest('tr');
+                                            // var kelas = row.find('').val();
+
+                                        }
+                                        if ($('#ceklis' + i).is(':checked')) {
+                                            if (parseFloat($('#qty' + i).val()) <= 0.0) {
+                                                swal('Maaf :(', 'Quantity Tidak Boleh Kosong Atau 0!', 'error');
+                                                // $('#ceklis'+i).attr('checked', false);
+                                                return false;
+                                            } else if (parseFloat($('#fc' + i).val()) == 0 && $('#fisbrgjadi' + i).val() == 't') {
+                                                swal('Maaf :(', 'Jumlah FC kode ' + i_product + ' Tidak Boleh Kosong Atau 0!', 'error');
+                                                $('#ceklis' + i).attr('checked', false);
+                                                return false;
+                                            } else {
+                                                if ($('#fisbrgjadi' + i).val() == 't') {
+                                                    var sumfc = 0;
+                                                    var sumspb = 0;
+                                                    for (var j = 0; j <= $('#jml').val(); j++) {
+                                                        if ($('#ceklis' + j).is(':checked')) {
+                                                            if ($('#idproduct' + i).val() == $('#idproduct' + j).val()) {
+                                                                sumspb = parseInt(sumspb) + parseInt($('#qty' + j).val());
+                                                                sumfc = parseInt($('#fc' + i).val());
+                                                            }
+                                                        }
+                                                    }
+
+                                                    if (sumspb > sumfc) {
+                                                        swal('Maaf :(', 'Jumlah Barang ' + $('#i_product' + i).val() + ' melebihi jumlah forecast', 'error');
+                                                        for (var j = 0; j <= $('#jml').val(); j++) {
+                                                            if ($('#ceklis' + j).is(':checked')) {
+                                                                if ($('#idproduct' + i).val() == $('#idproduct' + j).val()) {
+                                                                    /* CSS Baris */
+                                                                    $('#i_product' + j).closest('tr').addClass('highlightable');
+                                                                    $('#i_product' + j).closest('tr').removeClass('highlightable');
+                                                                    void $('#i_product' + j).closest('tr')[0].offsetWidth; // force reflow
+                                                                    $('#i_product' + j).closest('tr').addClass('highlightable');
+                                                                    /* End CSS Baris */
+
+                                                                    /* CSS Jml OP */
+                                                                    $('#i_product' + j).closest('tr').find('#fc' + j).closest('td').addClass('highlightable2');
+                                                                    $('#i_product' + j).closest('tr').find('#fc' + j).closest('td').removeClass('highlightable2');
+                                                                    void $('#i_product' + j).closest('tr').find('#fc' + j).closest('td')[0].offsetWidth; // force reflow
+                                                                    $('#i_product' + j).closest('tr').find('#fc' + j).closest('td').addClass('highlightable2');
+                                                                    /* End CSS Jml OP */
+
+                                                                    /* CSS Qty OP */
+                                                                    $('#i_product' + j).closest('tr').find('#qty' + j).closest('td').addClass('highlightable2');
+                                                                    $('#i_product' + j).closest('tr').find('#qty' + j).closest('td').removeClass('highlightable2');
+                                                                    void $('#i_product' + j).closest('tr').find('#qty' + j).closest('td')[0].offsetWidth; // force reflow
+                                                                    $('#i_product' + j).closest('tr').find('#qty' + j).closest('td').addClass('highlightable2');
+                                                                    /* End CSS Qty OP */
+                                                                }
+                                                            }
+                                                        }
+                                                        return false;
+                                                    }
+                                                }
+
+
+                                                var sumop = 0;
+                                                var sumspb2 = 0;
+                                                for (var j = 0; j <= $('#jml').val(); j++) {
+                                                    if ($('#ceklis' + j).is(':checked')) {
+                                                        if ($('#i_product' + i).val() == $('#i_product' + j).val() && $('#iop' + i).val() == $('#iop' + j).val()) {
+                                                            sumspb2 = parseInt(sumspb2) + parseInt($('#qty' + j).val());
+                                                            sumop = parseInt($('#n_order' + i).val());
+                                                        }
+                                                    }
+                                                }
+
+                                                if (sumspb2 > sumop) {
+                                                    swal('Maaf :(', 'Jumlah Qty Barang ' + $('#i_product' + i).val() + ' di OP ' + $('#iop' + i).val() + ' melebihi jumlah OP distributor', 'error');
+                                                    for (var j = 0; j <= $('#jml').val(); j++) {
+                                                        if ($('#ceklis' + j).is(':checked')) {
+                                                            if ($('#i_product' + i).val() == $('#i_product' + j).val() && $('#iop' + i).val() == $('#iop' + j).val()) {
+                                                                /* CSS Baris */
+                                                                $('#i_product' + j).closest('tr').addClass('highlightable');
+                                                                $('#i_product' + j).closest('tr').removeClass('highlightable');
+                                                                void $('#i_product' + j).closest('tr')[0].offsetWidth; // force reflow
+                                                                $('#i_product' + j).closest('tr').addClass('highlightable');
+                                                                /* End CSS Baris */
+
+                                                                /* CSS Jml OP */
+                                                                $('#i_product' + j).closest('tr').find('#n_order' + j).closest('td').addClass('highlightable2');
+                                                                $('#i_product' + j).closest('tr').find('#n_order' + j).closest('td').removeClass('highlightable2');
+                                                                void $('#i_product' + j).closest('tr').find('#n_order' + j).closest('td')[0].offsetWidth; // force reflow
+                                                                $('#i_product' + j).closest('tr').find('#n_order' + j).closest('td').addClass('highlightable2');
+                                                                /* End CSS Jml OP */
+
+                                                                /* CSS Qty OP */
+                                                                $('#i_product' + j).closest('tr').find('#qty' + j).closest('td').addClass('highlightable2');
+                                                                $('#i_product' + j).closest('tr').find('#qty' + j).closest('td').removeClass('highlightable2');
+                                                                void $('#i_product' + j).closest('tr').find('#qty' + j).closest('td')[0].offsetWidth; // force reflow
+                                                                $('#i_product' + j).closest('tr').find('#qty' + j).closest('td').addClass('highlightable2');
+                                                                /* End CSS Qty OP */
+                                                            }
+                                                        }
+                                                    }
+                                                    return false;
+                                                }
+
+                                            }
+                                        }
+                                    }
+                                    //swal(""+ada);
+                                    //return false;
+                                    if (!ada) {
+                                        swal({
+                                            title: "Simpan Data Ini?",
+                                            text: "Anda Dapat Membatalkannya Nanti",
+                                            type: "warning",
+                                            showCancelButton: true,
+                                            confirmButtonColor: "#DD6B55",
+                                            confirmButtonColor: 'LightSeaGreen',
+                                            confirmButtonText: "Ya, Simpan!",
+                                            closeOnConfirm: false
+                                        }, function() {
+                                            $.ajax({
+                                                type: "POST",
+                                                data: $("form").serialize(),
+                                                url: '<?= base_url($folder . '/cform/simpantransfer/'); ?>',
+                                                dataType: "json",
+                                                success: function(data) {
+                                                    if (data.sukses == true) {
+                                                        swal({
+                                                            title: "Sukses :)",
+                                                            text: "No Dokumen : " + data.kode + ", Berhasil Disimpan :)",
+                                                            showConfirmButton: true,
+                                                            type: "success",
+                                                        }, function() {
+                                                            show('<?= $folder; ?>/cform/transfer/<?= $dfrom . "/" . $dto . "/" . $idcustomer; ?>', '#main');
+                                                        });
+                                                    } else if (data.sukses == false && data.kode == 'n_fc_not_valid') {
+                                                        swal(data.message)
+                                                    } else {
+                                                        swal("Maaf :(", "No Dokumen : " + data.kode + ", Gagal Disimpan :(", "error");
+                                                    }
+                                                },
+                                                error: function() {
+                                                    swal("Maaf", "Data Gagal Disimpan :(", "error");
+                                                }
+                                            });
+                                        });
+                                    } else {
+                                        return false;
+                                    }
+                                }
+                            } else {
+                                swal('Data Header Masih Ada yang Kosong!');
+                                return false;
+                            }
+                        } else {
+                            swal('Maaf :(', 'Pilih data minimal satu!', 'error');
+                            return false;
+                        }
+                    } else {
+                        swal("Maaf :(", "No Referensi : " + data.kode + ", Sudah Ada Yang Input", "error");
+                    }
+                },
+                error: function() {
+                    swal("Maaf", "Data Gagal Disimpan :(", "error");
+                }
+            });
+
+        }
+    })
+</script>
